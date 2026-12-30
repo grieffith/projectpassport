@@ -1,0 +1,15 @@
+{
+  "name": "projectpassport",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline creative project compatibility checker",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/engine.test.js tests/ui.test.js",
+    "test:browser": "node tests/browser-smoke.js"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

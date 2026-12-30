@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>ProjectPassport — GRIEFFITH</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="brand"><span class="mark" aria-hidden="true">P<span>.</span></span><div><strong>ProjectPassport</strong><small>by GRIEFFITH</small></div></div>
+      <div class="nav">
+        <button class="nav-button active" id="nav-check"><span class="nav-icon" aria-hidden="true">◫</span> Compatibility</button>
+        <button class="nav-button" id="nav-project"><span class="nav-icon" aria-hidden="true">▤</span> Project passport</button>
+        <button class="nav-button" id="nav-inventory"><span class="nav-icon" aria-hidden="true">◇</span> Receiver inventory</button>
+      </div>
+      <div class="sidebar-foot">
+        <span class="privacy-dot"></span><strong>Offline workspace</strong>
+        <p>Files stay on this computer. Nothing is uploaded.</p>
+        <div class="version">SOURCE PREVIEW &nbsp; / &nbsp; 0.1.0</div>
+      </div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> CHECK COMPATIBILITY</div><button id="demo-button" class="button secondary small">Load example</button></header>
+      <section class="intro">
+        <div><h1>Know before you send<span>.</span></h1><p>Compare the project's requirements with the receiver's recorded environment.</p></div>
+        <button class="button ghost" id="reset-button">Reset workspace</button>
+      </section>
+      <div class="passport-grid">
+        <section class="passport-card" id="project-drop" aria-label="Import project passport">
+          <div class="card-head"><div class="card-icon" aria-hidden="true">▤</div><div><h2>Project passport</h2><p>Sender requirements</p></div><span class="status-pill" id="project-pill">Not loaded</span></div>
+          <div class="file-slot"><strong id="project-title">No project selected</strong><span id="project-meta">Drop a project JSON here or build one manually.</span></div>
+          <div class="card-actions"><button class="button secondary" id="project-import">Import JSON</button><button class="button text-button" id="project-edit">Build / edit</button></div>
+          <input type="file" id="project-input" accept=".json,application/json" hidden>
+        </section>
+        <section class="passport-card" id="inventory-drop" aria-label="Import receiver inventory">
+          <div class="card-head"><div class="card-icon receiver" aria-hidden="true">◇</div><div><h2>Receiver inventory</h2><p>Recorded apps, fonts, plugins and files</p></div><span class="status-pill" id="inventory-pill">Not loaded</span></div>
+          <div class="file-slot"><strong id="inventory-title">No inventory selected</strong><span id="inventory-meta">Drop a receiver JSON here or build one manually.</span></div>
+          <div class="card-actions"><button class="button secondary" id="inventory-import">Import JSON</button><button class="button text-button" id="inventory-edit">Build / edit</button><button class="button text-button" id="inventory-merge" disabled>Merge JSON</button></div>
+          <input type="file" id="inventory-input" accept=".json,application/json" hidden><input type="file" id="inventory-merge-input" accept=".json,application/json" hidden>
+        </section>
+      </div>
+      <section class="report-section">
+        <div class="report-head"><div><div class="section-label">COMPARISON</div><h2>Compatibility report</h2></div><div class="report-actions"><button id="export-text" class="button secondary" disabled>Export TXT</button><button id="export-json" class="button primary" disabled>Export JSON</button></div></div>
+        <div class="metrics" aria-label="Report summary">
+          <div class="metric"><span class="dot matched"></span><span>Matched</span><strong id="count-matched">—</strong></div>
+          <div class="metric"><span class="dot missing"></span><span>Missing</span><strong id="count-missing">—</strong></div>
+          <div class="metric"><span class="dot mismatch"></span><span>Mismatch</span><strong id="count-mismatch">—</strong></div>
+          <div class="metric"><span class="dot unknown"></span><span>Unknown</span><strong id="count-unknown">—</strong></div>
+        </div>
+        <div class="table-panel">
+          <div class="filter-bar"><label for="result-filter">Show</label><select id="result-filter"><option value="all">All results</option><option value="matched">Matched</option><option value="missing">Missing</option><option value="mismatch">Mismatch</option><option value="unknown">Unknown</option></select><input id="result-search" type="search" placeholder="Find a requirement…" aria-label="Search results" maxlength="120"><span id="row-count"></span></div>
+          <div class="table-scroll"><table><thead><tr><th>Requirement</th><th>Expected</th><th>Receiver</th><th>Status</th></tr></thead><tbody id="result-body"></tbody></table></div>
+          <div class="empty-state" id="empty-state"><span class="empty-icon" aria-hidden="true">↔</span><strong>Ready to compare</strong><p>Load both passports to compare requirements.</p></div>
+        </div>
+        <details id="report-notes" hidden><summary>Passport notes</summary><ul id="notes-list"></ul></details>
+        <p class="disclaimer">A matched record is not proof of a successful render, file integrity, plugin behavior or license availability. Unknown means manual verification is needed.</p>
+      </section>
+      <div id="notice" class="notice" aria-live="polite" role="status"></div>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <div class="dialog-head"><div><span class="section-label">PASSPORT BUILDER</span><h2 id="editor-heading">Edit passport</h2></div><button type="button" class="button ghost" id="editor-close" aria-label="Close builder">Close</button></div>
+    <div class="editor-content">
+      <label class="field"><span>Passport title</span><input id="editor-title" maxlength="120" autocomplete="off" placeholder="e.g. Motion identity"></label>
+      <div id="coverage-box" class="coverage" hidden><strong>Inventory coverage</strong><p>Check a category only when the list is complete for the intended comparison. Otherwise unlisted items remain Unknown.</p><div id="coverage-controls"></div></div>
+      <form id="add-form" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>Category</span><select id="item-kind"><option value="application">Application</option><option value="font">Font</option><option value="plugin">Plugin / add-on</option><option value="asset">Asset path</option></select></label>
+          <label class="field item-name-field"><span>Name / relative file path</span><input id="item-name" maxlength="600" required placeholder="Blender"></label>
+          <label class="field" id="rule-field"><span>Rule</span><select id="item-rule"><option value="any">Presence only</option><option value="exact">Exact version</option><option value="minimum">Minimum version</option></select></label>
+          <label class="field"><span>Version</span><input id="item-version" placeholder="4.3.2" maxlength="80"></label>
+        </div>
+        <div class="form-actions"><button type="submit" class="button primary">+ Add entry</button><button type="button" id="folder-button" class="button secondary">Add asset folder</button><input id="folder-input" type="file" webkitdirectory multiple hidden><span id="entry-count"></span></div>
+        <p id="editor-error" class="inline-error" aria-live="polite"></p>
+      </form>
+      <div class="entry-list" id="entry-list" aria-label="Passport entries"></div>
+      <label class="field notes-field"><span>Notes (one per line, optional)</span><textarea id="editor-notes" rows="3" placeholder="Record any limitations, external assets, or manually verified requirements."></textarea></label>
+    </div>
+    <div class="dialog-footer"><button id="editor-export" class="button secondary">Save &amp; download JSON</button><button id="editor-save" class="button primary">Save to workspace</button></div>
+  </dialog>
+</body>
+</html>

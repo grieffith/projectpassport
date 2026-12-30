@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mh/QfRWR1dg2+jucbUxWZYH8dd4gjaXxuOAGEgy3+q8=' 'sha256-3+ZLIn9oigt/h+aMLl41LKurOtYQvL5726Z0aQMB3So=' 'sha256-GqDav0mWE8Oqk1mO3MWnbiO3YGfXy4jJX+7AafayyUY='; style-src 'sha256-sBYgVVu+j0FL7YNDKoqT1bHRi+CTGuEHh9Tbvb/6KzM='; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ProjectPassport — GRIEFFITH</title>
+  <style>:root{--bg:#101110;--panel:#181a18;--panel2:#202320;--line:#30342f;--muted:#a0a69e;--text:#f2f4ee;--accent:#d8ff68;--green:#a6e67a;--red:#ff8888;--orange:#f3bd74;--unknown:#b5babb;--radius:13px;--shadow:0 18px 45px #0005;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0} button,input,select,textarea{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px} button:disabled{opacity:.35;cursor:not-allowed} .shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:#151715;border-right:1px solid var(--line);padding:30px 17px 24px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:0 4px 35px;white-space:nowrap}.mark{display:grid;place-items:center;width:40px;height:42px;border-radius:8px;background:var(--accent);color:#151715;font-size:27px;letter-spacing:-4px;font-weight:900;line-height:1}.mark span{display:inline;position:absolute;opacity:0}.brand strong{display:block;font-size:15px;letter-spacing:-.55px}.brand small{display:block;font-size:10px;letter-spacing:1.8px;margin-top:5px;color:var(--muted);font-weight:700}.nav{display:grid;gap:5px}.nav-button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);font-size:13px;text-align:left;padding:13px 11px;border-radius:8px}.nav-button:hover{background:var(--panel2);color:var(--text)}.nav-button.active{background:#292f21;color:var(--accent);font-weight:650}.nav-icon{font-size:20px;width:23px;line-height:1}.sidebar-foot{margin-top:auto;padding:16px 5px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.sidebar-foot strong{color:var(--text);font-size:12px}.privacy-dot{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:6px}.sidebar-foot p{line-height:1.55;margin:9px 0 20px}.version{font-size:9px;letter-spacing:1px;color:#777e75}
+main{max-width:1510px;width:100%;margin:0 auto;padding:25px 38px 24px;min-width:0}.topbar{height:42px;display:flex;align-items:center;justify-content:space-between}.crumb,.section-label{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--muted)}.crumb span{color:var(--accent);margin:0 6px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:28px 0 28px}.intro h1{font-size:clamp(30px,3.9vw,53px);letter-spacing:-2.8px;line-height:1.02;margin:0;font-weight:730}.intro h1 span{color:var(--accent)}.intro p{font-size:14px;color:var(--muted);margin:13px 0 0;line-height:1.5}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;padding:9px 14px;border-radius:7px;font-size:12px;font-weight:650;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}.button.secondary{background:#272b25;color:var(--text);border-color:#373e34}.button.secondary:not(:disabled):hover{background:#373e32}.button.primary{background:var(--accent);color:#141810;border-color:var(--accent)}.button.primary:not(:disabled):hover{background:#e8ffab}.button.ghost{background:transparent;color:var(--muted);border-color:var(--line)}.button.ghost:hover{color:var(--text);border-color:#868d7f}.button.text-button{color:var(--accent);background:transparent}.button.text-button:hover{background:#2b3223}.button.small{padding:8px 13px}.passport-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.passport-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:19px;min-width:0;box-shadow:0 7px 18px #0001}.passport-card.dragover{outline:2px dashed var(--accent);background:#262f1a}.card-head{display:flex;align-items:center;gap:11px;min-width:0}.card-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:8px;background:#293122;color:var(--accent);font-size:23px}.card-icon.receiver{background:#292c30;color:#bac9d7}.card-head h2{font-size:15px;margin:0;letter-spacing:-.35px}.card-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.status-pill{font-size:10px;padding:5px 7px;border:1px solid var(--line);border-radius:40px;color:var(--muted);margin-left:auto;white-space:nowrap}.status-pill.loaded{color:var(--green);border-color:#4e6445;background:#222c21}.file-slot{margin:18px 0 16px;padding:15px 13px;border:1px dashed #454b41;border-radius:8px;background:#131613;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow-wrap:anywhere}.file-slot strong{font-size:14px;letter-spacing:-.2px}.file-slot span{font-size:11px;color:var(--muted);line-height:1.4}.card-actions{display:flex;gap:7px;flex-wrap:wrap}.report-section{margin-top:31px}.report-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}.report-head h2,.dialog-head h2{margin:6px 0 0;font-size:24px;letter-spacing:-.8px}.report-actions{display:flex;gap:8px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.metric{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:9px;display:grid;grid-template-columns:8px 1fr;gap:9px 8px;align-items:center;padding:13px 14px}.metric span:not(.dot){font-size:12px;color:var(--muted);overflow-wrap:anywhere}.metric strong{font-size:29px;letter-spacing:-1px;grid-column:2;line-height:1;font-variant-numeric:tabular-nums}.dot{display:inline-block;width:7px;height:7px;border-radius:50%}.dot.matched{background:var(--green)}.dot.missing{background:var(--red)}.dot.mismatch{background:var(--orange)}.dot.unknown{background:var(--unknown)}.table-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.filter-bar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.filter-bar input{min-width:0;width:210px}.filter-bar #row-count{margin-left:auto;white-space:nowrap;font-size:11px} input,select,textarea{color:var(--text);background:#111411;border:1px solid #3b4238;border-radius:6px;padding:9px 10px;min-width:0} input::placeholder,textarea::placeholder{color:#858b82}.table-scroll{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;min-width:600px;text-align:left;table-layout:fixed}th{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:650;background:#20231f;padding:11px 14px;position:sticky;top:0}th:first-child{width:33%}th:nth-child(2){width:22%}th:nth-child(3){width:23%}th:nth-child(4){width:22%}td{vertical-align:top;padding:12px 14px;border-top:1px solid #2a2d28;font-size:12px;overflow-wrap:anywhere}td:first-child strong{display:block;font-size:13px;letter-spacing:-.1px;font-weight:650}td small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}.row-state{font-size:10px;font-weight:650;display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:4px 7px;border:1px solid;line-height:1.1}.row-state.matched{color:var(--green);background:#223020;border-color:#405538}.row-state.missing{color:var(--red);background:#342421;border-color:#63413e}.row-state.mismatch{color:var(--orange);background:#352c1d;border-color:#6a5438}.row-state.unknown{color:#b5babb;background:#2b2d2d;border-color:#4b5050}.empty-state{display:grid;place-items:center;gap:9px;padding:32px 12px;text-align:center}.empty-icon{font-size:27px;color:var(--accent)}.empty-state strong{font-size:14px}.empty-state p{font-size:12px;color:var(--muted);margin:0}.disclaimer{color:var(--muted);font-size:11px;line-height:1.6;margin:13px 1px}details{margin:14px 0;font-size:12px;color:var(--muted)}summary{cursor:pointer;color:var(--text);font-weight:650}details li{padding:4px}.notice{position:fixed;bottom:20px;right:24px;max-width:min(480px,90vw);background:#293323;color:#eafaaf;border:1px solid #566646;padding:12px 16px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:3;display:none;overflow-wrap:anywhere}.notice.visible{display:block}.notice.error{background:#342420;color:#ffd0c7;border-color:#88574c}
+dialog{width:min(800px,calc(100vw - 30px));max-height:90vh;border:1px solid var(--line);background:#191c18;color:var(--text);border-radius:15px;padding:0;box-shadow:var(--shadow);overflow:auto}dialog::backdrop{background:#000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:22px 25px;border-bottom:1px solid var(--line)}.editor-content{padding:20px 25px}.field{display:grid;gap:7px;font-size:12px;color:var(--muted);min-width:0}.field input,.field select,.field textarea{width:100%;font-size:13px;color:var(--text)}.form-grid{display:grid;grid-template-columns:140px minmax(130px,1fr) 132px 100px;gap:10px;margin-top:17px}.coverage{margin-top:17px;padding:13px;border:1px solid var(--line);border-radius:8px;font-size:12px}.coverage p{color:var(--muted);line-height:1.45;margin:7px 0}.coverage #coverage-controls{display:flex;flex-wrap:wrap;gap:12px}.coverage label{display:flex;align-items:center;gap:5px;text-transform:capitalize}.coverage input{accent-color:var(--accent)}.form-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.form-actions span{font-size:11px;color:var(--muted);margin-left:auto}.inline-error{font-size:12px;color:var(--red);min-height:20px;margin:8px 0 0;overflow-wrap:anywhere}.entry-list{border:1px solid var(--line);border-radius:8px;max-height:230px;overflow:auto}.entry{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 11px;border-bottom:1px solid var(--line);min-width:0}.entry:last-child{border-bottom:0}.entry strong{font-size:12px;display:block;overflow-wrap:anywhere}.entry small{display:block;color:var(--muted);font-size:11px;margin-top:3px;overflow-wrap:anywhere}.entry button{font-size:11px}.entry-empty{color:var(--muted);text-align:center;font-size:12px;padding:17px}.notes-field{margin-top:16px}.dialog-footer{padding:16px 25px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px;position:sticky;bottom:0;background:#191c18}
+@media(max-width:1000px){.shell{grid-template-columns:190px minmax(0,1fr)}main{padding:20px 22px}.sidebar{padding:24px 12px}.brand{gap:8px}.brand strong{font-size:13px}.brand small{font-size:9px}.mark{width:35px;height:37px}.card-head{gap:7px}.card-icon{width:34px;height:34px}.card-head h2{font-size:13px}.card-head p{font-size:10px}.passport-card{padding:14px}.status-pill{font-size:9px}.metric{padding:11px 10px}.intro h1{letter-spacing:-1.6px}}
+@media(max-width:720px){.shell{display:block}.sidebar{height:auto;position:static;display:block;padding:15px;border-bottom:1px solid var(--line);border-right:0}.brand{padding:0 0 13px}.nav{display:flex;flex-wrap:wrap}.nav-button{padding:8px;font-size:11px}.sidebar-foot{display:none}main{padding:15px}.topbar{height:auto}.crumb{font-size:9px}.intro{display:block;margin:20px 0}.intro .button{margin-top:12px}.passport-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.report-head{align-items:flex-start;flex-wrap:wrap}.filter-bar{flex-wrap:wrap}.report-section{margin-top:24px}.form-grid{grid-template-columns:1fr 1fr}.item-name-field{grid-column:span 1}.dialog-head,.editor-content,.dialog-footer{padding:15px}.dialog-footer{flex-wrap:wrap}.entry-list{max-height:170px}}
+</style>
+  
+  
+  
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="brand"><span class="mark" aria-hidden="true">P<span>.</span></span><div><strong>ProjectPassport</strong><small>by GRIEFFITH</small></div></div>
+      <div class="nav">
+        <button class="nav-button active" id="nav-check"><span class="nav-icon" aria-hidden="true">◫</span> Compatibility</button>
+        <button class="nav-button" id="nav-project"><span class="nav-icon" aria-hidden="true">▤</span> Project passport</button>
+        <button class="nav-button" id="nav-inventory"><span class="nav-icon" aria-hidden="true">◇</span> Receiver inventory</button>
+      </div>
+      <div class="sidebar-foot">
+        <span class="privacy-dot"></span><strong>Offline workspace</strong>
+        <p>Files stay on this computer. Nothing is uploaded.</p>
+        <div class="version">SOURCE PREVIEW &nbsp; / &nbsp; 0.1.0</div>
+      </div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> CHECK COMPATIBILITY</div><button id="demo-button" class="button secondary small">Load example</button></header>
+      <section class="intro">
+        <div><h1>Know before you send<span>.</span></h1><p>Compare the project's requirements with the receiver's recorded environment.</p></div>
+        <button class="button ghost" id="reset-button">Reset workspace</button>
+      </section>
+      <div class="passport-grid">
+        <section class="passport-card" id="project-drop" aria-label="Import project passport">
+          <div class="card-head"><div class="card-icon" aria-hidden="true">▤</div><div><h2>Project passport</h2><p>Sender requirements</p></div><span class="status-pill" id="project-pill">Not loaded</span></div>
+          <div class="file-slot"><strong id="project-title">No project selected</strong><span id="project-meta">Drop a project JSON here or build one manually.</span></div>
+          <div class="card-actions"><button class="button secondary" id="project-import">Import JSON</button><button class="button text-button" id="project-edit">Build / edit</button></div>
+          <input type="file" id="project-input" accept=".json,application/json" hidden>
+        </section>
+        <section class="passport-card" id="inventory-drop" aria-label="Import receiver inventory">
+          <div class="card-head"><div class="card-icon receiver" aria-hidden="true">◇</div><div><h2>Receiver inventory</h2><p>Recorded apps, fonts, plugins and files</p></div><span class="status-pill" id="inventory-pill">Not loaded</span></div>
+          <div class="file-slot"><strong id="inventory-title">No inventory selected</strong><span id="inventory-meta">Drop a receiver JSON here or build one manually.</span></div>
+          <div class="card-actions"><button class="button secondary" id="inventory-import">Import JSON</button><button class="button text-button" id="inventory-edit">Build / edit</button><button class="button text-button" id="inventory-merge" disabled>Merge JSON</button></div>
+          <input type="file" id="inventory-input" accept=".json,application/json" hidden><input type="file" id="inventory-merge-input" accept=".json,application/json" hidden>
+        </section>
+      </div>
+      <section class="report-section">
+        <div class="report-head"><div><div class="section-label">COMPARISON</div><h2>Compatibility report</h2></div><div class="report-actions"><button id="export-text" class="button secondary" disabled>Export TXT</button><button id="export-json" class="button primary" disabled>Export JSON</button></div></div>
+        <div class="metrics" aria-label="Report summary">
+          <div class="metric"><span class="dot matched"></span><span>Matched</span><strong id="count-matched">—</strong></div>
+          <div class="metric"><span class="dot missing"></span><span>Missing</span><strong id="count-missing">—</strong></div>
+          <div class="metric"><span class="dot mismatch"></span><span>Mismatch</span><strong id="count-mismatch">—</strong></div>
+          <div class="metric"><span class="dot unknown"></span><span>Unknown</span><strong id="count-unknown">—</strong></div>
+        </div>
+        <div class="table-panel">
+          <div class="filter-bar"><label for="result-filter">Show</label><select id="result-filter"><option value="all">All results</option><option value="matched">Matched</option><option value="missing">Missing</option><option value="mismatch">Mismatch</option><option value="unknown">Unknown</option></select><input id="result-search" type="search" placeholder="Find a requirement…" aria-label="Search results" maxlength="120"><span id="row-count"></span></div>
+          <div class="table-scroll"><table><thead><tr><th>Requirement</th><th>Expected</th><th>Receiver</th><th>Status</th></tr></thead><tbody id="result-body"></tbody></table></div>
+          <div class="empty-state" id="empty-state"><span class="empty-icon" aria-hidden="true">↔</span><strong>Ready to compare</strong><p>Load both passports to compare requirements.</p></div>
+        </div>
+        <details id="report-notes" hidden><summary>Passport notes</summary><ul id="notes-list"></ul></details>
+        <p class="disclaimer">A matched record is not proof of a successful render, file integrity, plugin behavior or license availability. Unknown means manual verification is needed.</p>
+      </section>
+      <div id="notice" class="notice" aria-live="polite" role="status"></div>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <div class="dialog-head"><div><span class="section-label">PASSPORT BUILDER</span><h2 id="editor-heading">Edit passport</h2></div><button type="button" class="button ghost" id="editor-close" aria-label="Close builder">Close</button></div>
+    <div class="editor-content">
+      <label class="field"><span>Passport title</span><input id="editor-title" maxlength="120" autocomplete="off" placeholder="e.g. Motion identity"></label>
+      <div id="coverage-box" class="coverage" hidden><strong>Inventory coverage</strong><p>Check a category only when the list is complete for the intended comparison. Otherwise unlisted items remain Unknown.</p><div id="coverage-controls"></div></div>
+      <form id="add-form" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>Category</span><select id="item-kind"><option value="application">Application</option><option value="font">Font</option><option value="plugin">Plugin / add-on</option><option value="asset">Asset path</option></select></label>
+          <label class="field item-name-field"><span>Name / relative file path</span><input id="item-name" maxlength="600" required placeholder="Blender"></label>
+          <label class="field" id="rule-field"><span>Rule</span><select id="item-rule"><option value="any">Presence only</option><option value="exact">Exact version</option><option value="minimum">Minimum version</option></select></label>
+          <label class="field"><span>Version</span><input id="item-version" placeholder="4.3.2" maxlength="80"></label>
+        </div>
+        <div class="form-actions"><button type="submit" class="button primary">+ Add entry</button><button type="button" id="folder-button" class="button secondary">Add asset folder</button><input id="folder-input" type="file" webkitdirectory multiple hidden><span id="entry-count"></span></div>
+        <p id="editor-error" class="inline-error" aria-live="polite"></p>
+      </form>
+      <div class="entry-list" id="entry-list" aria-label="Passport entries"></div>
+      <label class="field notes-field"><span>Notes (one per line, optional)</span><textarea id="editor-notes" rows="3" placeholder="Record any limitations, external assets, or manually verified requirements."></textarea></label>
+    </div>
+    <div class="dialog-footer"><button id="editor-export" class="button secondary">Save &amp; download JSON</button><button id="editor-save" class="button primary">Save to workspace</button></div>
+  </dialog>
+<script>/* ProjectPassport 0.1.0 — pure offline comparison engine (MIT). */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.Passport = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const TYPES = Object.freeze(["application", "font", "plugin", "asset"]);
+  const RULES = Object.freeze(["any", "exact", "minimum"]);
+  const STATES = Object.freeze(["matched", "missing", "mismatch", "unknown"]);
+  const MAX_ITEMS = 10000, MAX_JSON = 2 * 1024 * 1024;
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  function fail(message) { throw new Error(message); }
+  function record(value, label) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) fail(label + " must be an object.");
+    return value;
+  }
+  function str(value, label, max = 300, optional = false) {
+    if (optional && (value === undefined || value === null || value === "")) return "";
+    if (typeof value !== "string") fail(label + " must be text.");
+    const s = value.trim().normalize("NFC");
+    if ((!s && !optional) || s.length > max || /[\u0000-\u001f\u007f]/.test(s)) fail(label + " is empty, too long or contains control characters.");
+    return s;
+  }
+  function assetPath(value) {
+    if (typeof value === "string" && value !== value.trim()) fail("Asset path cannot start or end with whitespace.");
+    const s = str(value, "Asset path", 600).replace(/\\/g, "/");
+    // Only portable relative paths. No drive letters, UNC, traversal, streams,
+    // Windows device names or trailing dots/spaces.
+    const segments = s.split("/");
+    if (segments.some(p => !p || p === "." || p === ".." || /[<>:"|?*]/.test(p) ||
+        /[. ]$/.test(p) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(p))) {
+      fail("Asset must be a portable relative path, e.g. footage/shot01.mov.");
+    }
+    return s;
+  }
+  function key(kind, name) {
+    // Names compare case-insensitively; asset paths compare exact case to avoid
+    // passing an incorrectly cased path on case-sensitive systems.
+    return kind + "\u0000" + (kind === "asset" ? name : name.toLowerCase());
+  }
+  function numericVersion(s) {
+    if (!/^\d+(?:\.\d+){0,7}$/.test(s)) return null;
+    const parts = s.split(".").map(Number);
+    if (parts.some(n => !Number.isSafeInteger(n))) return null;
+    return parts;
+  }
+  function cmpNumeric(a, b) {
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const x = a[i] || 0, y = b[i] || 0;
+      if (x !== y) return x > y ? 1 : -1;
+    }
+    return 0;
+  }
+  function normalizeItem(raw, project) {
+    const obj = record(raw, "Item");
+    const kind = str(obj.kind, "Category", 20);
+    if (!TYPES.includes(kind)) fail("Unknown category: " + kind);
+    const name = kind === "asset" ? assetPath(obj.name) : str(obj.name, "Name", 300);
+    const version = str(obj.version, "Version", 80, true);
+    const note = str(obj.note, "Note", 500, true);
+    let rule = project ? (obj.rule === undefined ? (version ? "exact" : "any") : str(obj.rule, "Version rule", 20)) : "any";
+    if (!RULES.includes(rule)) fail("Unknown version rule: " + rule);
+    if (kind === "asset" && (version || rule !== "any")) fail("Assets use relative paths, not software version rules.");
+    if (project && rule !== "any" && !version) fail("A version is required for " + rule + " matching.");
+    if (project && rule === "minimum" && !numericVersion(version)) fail("Minimum version must be numeric, e.g. 4.3.2.");
+    if (project && rule === "any" && version) fail("Choose exact/minimum or clear the version for presence-only matching.");
+    const hash = str(obj.sha256, "SHA-256", 64, true).toLowerCase();
+    if (hash && (kind !== "asset" || !/^[a-f0-9]{64}$/.test(hash))) fail("Only assets may have a 64-character SHA-256.");
+    const item = {kind, name, version};
+    if (project) item.rule = rule;
+    if (hash) item.sha256 = hash;
+    if (note) item.note = note;
+    return item;
+  }
+  function normalize(raw, expected) {
+    const obj = record(raw, "Passport");
+    if (obj.schemaVersion !== 1) fail("Unsupported schemaVersion. Use version 1.");
+    if (!["project", "inventory"].includes(obj.type)) fail("Unknown passport type.");
+    if (expected && obj.type !== expected) fail("Expected a " + expected + " passport, got " + obj.type + ".");
+    const project = obj.type === "project";
+    const arr = project ? obj.requirements : obj.items;
+    if (!Array.isArray(arr) || arr.length > MAX_ITEMS) fail("Items must be an array of at most " + MAX_ITEMS + " entries.");
+    const seen = new Set(), items = [];
+    for (const candidate of arr) {
+      const item = normalizeItem(candidate, project);
+      const id = key(item.kind, item.name) + (project ? "" : "\u0000" + item.version.toLowerCase() + "\u0000" + (item.sha256 || ""));
+      if (seen.has(id)) {
+        if (project) fail("Duplicate project requirement: " + item.name);
+        continue;
+      }
+      seen.add(id); items.push(item);
+    }
+    const title = str(obj.title, "Title", 120);
+    const notes = obj.notes === undefined ? [] : obj.notes;
+    if (!Array.isArray(notes) || notes.length > 100) fail("Notes must contain at most 100 entries.");
+    const result = {schemaVersion: 1, type: obj.type, title, notes: notes.map(n => str(n, "Passport note", 600))};
+    if (project) result.requirements = items;
+    else {
+      const coverage = obj.coverage === undefined ? {} : record(obj.coverage, "Coverage");
+      result.coverage = {};
+      for (const type of TYPES) {
+        const value = own(coverage, type) ? coverage[type] : "partial";
+        if (!["partial", "complete"].includes(value)) fail("Coverage must be partial or complete.");
+        result.coverage[type] = value;
+      }
+      result.items = items;
+    }
+    return result;
+  }
+  function empty(type, title) {
+    return normalize(type === "project" ? {schemaVersion:1,type,title,requirements:[]} : {schemaVersion:1,type,title,items:[],coverage:{}}, type);
+  }
+  function parse(text, expected) {
+    if (typeof text !== "string" || new TextEncoder().encode(text).length > MAX_JSON) fail("Passport exceeds the 2 MiB import limit.");
+    // Windows PowerShell 5 writes UTF-8 with a leading BOM.
+    let decoded;
+    try { decoded = JSON.parse(text.replace(/^\uFEFF/, "")); }
+    catch (_) { fail("Invalid JSON. Import a ProjectPassport JSON file."); }
+    return normalize(decoded, expected);
+  }
+  function checkCandidate(req, item) {
+    if (req.sha256) {
+      if (!item.sha256) return "unknown";
+      return req.sha256 === item.sha256 ? "matched" : "mismatch";
+    }
+    if (req.rule === "any") return "matched";
+    if (!item.version) return "unknown";
+    const a = numericVersion(item.version), b = numericVersion(req.version);
+    if (req.rule === "exact") {
+      return (a && b ? cmpNumeric(a,b) === 0 : item.version.toLowerCase() === req.version.toLowerCase()) ? "matched" : "mismatch";
+    }
+    return a && b ? (cmpNumeric(a,b) >= 0 ? "matched" : "mismatch") : "unknown";
+  }
+  function mergeInventory(baseRaw, extraRaw) {
+    const base = normalize(baseRaw,"inventory"), extra = normalize(extraRaw,"inventory");
+    const notes = [...new Set([...base.notes,...extra.notes,"Merged inventory; coverage reset to partial. Verify all entries belong to the same receiver."])];
+    return normalize({schemaVersion:1,type:"inventory",title:base.title,items:[...base.items,...extra.items],coverage:{},notes},"inventory");
+  }
+  function compare(projectRaw, inventoryRaw) {
+    const project = normalize(projectRaw, "project"), inventory = normalize(inventoryRaw, "inventory");
+    const index = new Map(), caseAssets = new Map();
+    for (const item of inventory.items) {
+      const k = key(item.kind, item.name);
+      if (!index.has(k)) index.set(k, []);
+      index.get(k).push(item);
+      if (item.kind === "asset") {
+        const lower = item.name.toLowerCase();
+        if (!caseAssets.has(lower)) caseAssets.set(lower, []);
+        caseAssets.get(lower).push(item.name);
+      }
+    }
+    const rows = project.requirements.map(req => {
+      const candidates = index.get(key(req.kind, req.name)) || [];
+      const detected = candidates.map(x => req.sha256 ? (x.sha256 || "Hash not recorded") : (x.version || "Present; version not recorded"));
+      let status, reason;
+      if (!candidates.length) {
+        const alternatives = req.kind === "asset" ? (caseAssets.get(req.name.toLowerCase()) || []) : [];
+        if (alternatives.length) { status = "mismatch"; reason = "Asset path case differs: " + alternatives.join(", "); }
+        else if (inventory.coverage[req.kind] === "complete") { status = "missing"; reason = req.kind === "asset" ? "Not present in declared complete file inventory; transfer or relink required." : "Not listed in declared complete inventory."; }
+        else { status = "unknown"; reason = "Not listed in partial inventory; verify manually."; }
+      } else {
+        const outcomes = candidates.map(x => checkCandidate(req,x));
+        if (outcomes.includes("matched")) { status = "matched"; reason = req.sha256 ? "SHA-256 matches." : req.rule === "any" ? "Name/path listed." : "Recorded version satisfies the rule."; }
+        else if (outcomes.includes("unknown")) { status = "unknown"; reason = req.sha256 ? "Receiver hash unavailable." : "Receiver version missing or not safely comparable."; }
+        else { status = "mismatch"; reason = req.sha256 ? "Recorded SHA-256 differs." : "Recorded versions do not satisfy the requirement."; }
+      }
+      return {kind:req.kind,name:req.name,expected:req.sha256 ? "SHA-256: " + req.sha256 : req.rule === "any" ? "Presence" : (req.rule === "minimum" ? "≥ " : "= ") + req.version,detected,status,reason,note:req.note || ""};
+    });
+    const counts = Object.fromEntries(STATES.map(s => [s,0]));
+    for (const row of rows) counts[row.status]++;
+    return {schemaVersion:1,type:"report",project:project.title,inventory:inventory.title,total:rows.length,counts,rows,notes:[...project.notes,...inventory.notes],disclaimer:"Metadata comparison only. Does not prove a project opens, renders or is licensed."};
+  }
+  function asText(report) {
+    const r = record(report,"Report");
+    return [
+      "PROJECTPASSPORT — COMPATIBILITY REPORT", "",
+      "Project: " + r.project, "Receiver: " + r.inventory, "",
+      "Matched: " + r.counts.matched + " | Missing: " + r.counts.missing + " | Version/path/hash mismatch: " + r.counts.mismatch + " | Unknown: " + r.counts.unknown,
+      "", ...r.rows.map(x => "[" + x.status.toUpperCase() + "] " + x.kind + " / " + x.name + "\n  Expected: " + x.expected + "\n  Detected: " + (x.detected.join(", ") || "(not listed)") + "\n  " + x.reason + (x.note ? "\n  Note: " + x.note : "")),
+      "", ...r.notes.map(n => "Note: " + n), "", r.disclaimer
+    ].join("\n");
+  }
+  return Object.freeze({TYPES,RULES,STATES,MAX_ITEMS,MAX_JSON,assetPath,normalize,parse,empty,mergeInventory,compare,asText,numericVersion,cmpNumeric});
+});
+</script>
+<script>// Bundled synthetic demo. Kept local so file:// launch works without fetch.
+window.ProjectPassportDemo = Object.freeze({
+  project: {"schemaVersion":1,"type":"project","title":"Motion identity / demo","notes":["Synthetic demonstration only. No actual third-party software or fonts are bundled."],"requirements":[{"kind":"application","name":"After Effects","version":"25.0","rule":"minimum"},{"kind":"application","name":"Blender","version":"4.3.2","rule":"exact"},{"kind":"font","name":"Helvetica","version":"","rule":"any"},{"kind":"plugin","name":"Element 3D","version":"2.2","rule":"minimum"},{"kind":"plugin","name":"Example Color Tool","version":"","rule":"any"},{"kind":"asset","name":"footage/shot01.mov","version":"","rule":"any"},{"kind":"asset","name":"textures/logo.png","version":"","rule":"any"},{"kind":"asset","name":"textures/roughness.png","version":"","rule":"any"}]},
+  inventory: {"schemaVersion":1,"type":"inventory","title":"Studio workstation / demo","coverage":{"application":"complete","font":"partial","plugin":"complete","asset":"complete"},"notes":["Example inventory. 'Complete' is a user assertion, not an automatic proof."],"items":[{"kind":"application","name":"After Effects","version":"25.2"},{"kind":"application","name":"Blender","version":"4.3.2"},{"kind":"plugin","name":"Element 3D","version":"2.1"},{"kind":"asset","name":"footage/shot01.mov","version":""},{"kind":"asset","name":"textures/logo.png","version":""}]}
+});
+</script>
+<script>/* ProjectPassport browser UI — no network requests, no persistence. */
+(() => {
+  "use strict";
+  const P = window.Passport, $ = id => document.getElementById(id);
+  const state = {project:null, inventory:null, report:null, editorType:null, draft:null};
+  const labels = {application:"Application",font:"Font",plugin:"Plugin / add-on",asset:"Asset"};
+  const statusLabels = {matched:"Matched",missing:"Missing",mismatch:"Mismatch",unknown:"Unknown"};
+  let noticeTimer;
+  const request = {project:0,inventory:0};
+  function notify(message, error = false) {
+    const el = $("notice"); el.textContent = message;
+    el.className = "notice visible" + (error ? " error" : "");
+    clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { el.className = "notice"; }, 6500);
+  }
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function rowsFor(type, passport = state.draft) { return type === "project" ? passport.requirements : passport.items; }
+  function updateCard(type) {
+    const data = state[type], loaded = Boolean(data), count = loaded ? rowsFor(type,data).length : 0;
+    $(type+"-title").textContent = loaded ? data.title : type === "project" ? "No project selected" : "No inventory selected";
+    $(type+"-meta").textContent = loaded ? count + (type === "project" ? " requirements" : " inventory entries") + " · JSON passport" : type === "project" ? "Drop a project JSON here or build one manually." : "Drop a receiver JSON here or build one manually.";
+    if(type==="inventory")$("inventory-merge").disabled=!loaded;
+    const pill = $(type+"-pill"); pill.textContent = loaded ? "Loaded" : "Not loaded"; pill.classList.toggle("loaded",loaded);
+  }
+  function renderReport() {
+    state.report = state.project && state.inventory ? P.compare(state.project,state.inventory) : null;
+    const r = state.report;
+    for (const status of P.STATES) $("count-"+status).textContent = r ? r.counts[status] : "—";
+    $("export-text").disabled = $("export-json").disabled = !r || r.total === 0;
+    const notes = $("notes-list"); notes.replaceChildren();
+    $("report-notes").hidden = !r || !r.notes.length;
+    if (r) for (const note of r.notes) notes.append(el("li",note));
+    renderRows();
+  }
+  function renderRows() {
+    const body = $("result-body"); body.replaceChildren();
+    const report = state.report, filter = $("result-filter").value, q = $("result-search").value.trim().toLowerCase();
+    const rows = report ? report.rows.filter(x => (filter === "all" || x.status === filter) && (!q || (x.name+" "+x.kind+" "+x.reason).toLowerCase().includes(q))) : [];
+    $("row-count").textContent = report ? rows.length+" / "+report.total+" shown" : "";
+    // Keep huge inventories responsive; report export always includes every row.
+    const cap = 1000;
+    for (const row of rows.slice(0,cap)) {
+      const tr = el("tr"), name = el("td"), expected = el("td",row.expected), detected = el("td",row.detected.slice(0,12).join(", ") || "Not listed"), status = el("td");
+      name.append(el("strong",row.name),el("small",labels[row.kind]));
+      if(row.note)name.append(el("small",row.note));
+      if(row.detected.length>12)detected.append(el("small","+"+(row.detected.length-12)+" more in export"));
+      status.append(el("span",statusLabels[row.status],"row-state "+row.status),el("small",row.reason));
+      tr.append(name,expected,detected,status); body.append(tr);
+    }
+    if (rows.length > cap) $("row-count").textContent = cap+" of "+rows.length+" matches · export for full report";
+    const empty = $("empty-state"); empty.hidden = rows.length > 0;
+    if (!rows.length) {
+      empty.querySelector("strong").textContent = !report ? "Ready to compare" : report.total ? "No matching results" : "No requirements";
+      empty.querySelector("p").textContent = !report ? "Load both passports to compare requirements." : report.total ? "Change the result filter or search." : "Open the project builder to add requirements.";
+    }
+  }
+  function update() { updateCard("project"); updateCard("inventory"); renderReport(); }
+  function setPassport(type,data) { state[type] = P.normalize(data,type); request[type]++; update(); }
+  async function importFile(type,file,merge=false) {
+    if(!file)return;
+    const current=++request[type];
+    try {
+      if (file.size > P.MAX_JSON) throw new Error("Passport exceeds the 2 MiB import limit.");
+      const data = P.parse(await file.text(),type);
+      if(current!==request[type])return;
+      const result=merge && state.inventory ? P.mergeInventory(state.inventory,data) : data;
+      setPassport(type,result); notify(merge?"Inventory merged. Coverage reset to partial.":"Imported "+data.title+".");
+    } catch (e) { if(current===request[type])notify(e.message || String(e),true); }
+  }
+  function configureImport(type) {
+    const input = $(type+"-input"), drop = $(type+"-drop");
+    $(type+"-import").addEventListener("click",() => input.click());
+    input.addEventListener("change",async () => { await importFile(type,input.files[0]); input.value = ""; });
+    drop.addEventListener("dragover",e => { e.preventDefault(); drop.classList.add("dragover"); });
+    drop.addEventListener("dragleave",() => drop.classList.remove("dragover"));
+    drop.addEventListener("drop",e => {
+      e.preventDefault();drop.classList.remove("dragover");
+      if (!e.dataTransfer || e.dataTransfer.files.length !== 1) return notify("Drop exactly one passport JSON file.",true);
+      importFile(type,e.dataTransfer.files[0]);
+    });
+  }
+  function download(name,content,mime) {
+    const url=URL.createObjectURL(new Blob([content],{type:mime}));
+    const a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function filename(title,suffix) {
+    const base=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60) || "passport";
+    return "projectpassport-"+base+"-"+suffix;
+  }
+  function exportReport(format) {
+    if(!state.report || !state.report.total)return;
+    const r=state.report;
+    download(filename(r.project,"report."+format), format==="json"?JSON.stringify(r,null,2)+"\n":P.asText(r),"text/"+(format==="json"?"json":"plain")+";charset=utf-8");
+    notify("Report exported. Review it before sharing.");
+  }
+  function editorError(message) { $("editor-error").textContent=message || ""; }
+  function renderEntryList() {
+    const list=$("entry-list");list.replaceChildren();const entries=rowsFor(state.editorType);
+    $("entry-count").textContent=entries.length+" entries";
+    // Limit rendered entries, not the saved data. Remove controls remain available
+    // for all entries via the pages.
+    const perPage=120, maxPage=Math.max(0,Math.ceil(entries.length/perPage)-1);
+    state.editorPage=Math.min(state.editorPage || 0,maxPage);
+    if(!entries.length){list.append(el("div","No entries yet.","entry-empty"));return;}
+    const start=state.editorPage*perPage;
+    entries.slice(start,start+perPage).forEach((item,offset)=>{
+      const row=el("div",undefined,"entry"), text=el("div"), remove=el("button","Remove","button ghost");
+      remove.type="button";
+      text.append(el("strong",item.name),el("small",labels[item.kind]+(item.version?" · "+item.version:"")+(item.rule && item.rule!=="any"?" · "+item.rule:"")+(item.sha256?" · SHA-256 recorded":"")));
+      remove.setAttribute("aria-label","Remove "+item.name);
+      remove.addEventListener("click",()=>{entries.splice(start+offset,1);renderEntryList();editorError("");});
+      row.append(text,remove);list.append(row);
+    });
+    if(maxPage){
+      const controls=el("div",undefined,"entry"), stat=el("span","Page "+(state.editorPage+1)+" / "+(maxPage+1)), group=el("div");
+      const prev=el("button","Previous","button ghost"), next=el("button","Next","button ghost");prev.type=next.type="button";
+      prev.disabled=state.editorPage===0;next.disabled=state.editorPage===maxPage;
+      prev.addEventListener("click",()=>{state.editorPage--;renderEntryList();});
+      next.addEventListener("click",()=>{state.editorPage++;renderEntryList();});
+      group.append(prev,next);controls.append(stat,group);list.append(controls);
+    }
+  }
+  function updateItemForm() {
+    const asset=$("item-kind").value==="asset", project=state.editorType==="project";
+    $("item-name").placeholder=asset?"footage/shot01.mov":"e.g. Blender";
+    $("rule-field").hidden=!project;
+    $("item-rule").disabled=asset;
+    if(asset)$("item-rule").value="any";
+    const enabled=!asset && (!project || $("item-rule").value!=="any");
+    $("item-version").disabled=!enabled;
+    if(!enabled)$("item-version").value="";
+  }
+  function readEditor() {
+    const type=state.editorType, base={...state.draft,title:$("editor-title").value,notes:$("editor-notes").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)};
+    if(type==="inventory") {
+      base.coverage={};
+      for(const kind of P.TYPES)base.coverage[kind]=$("coverage-"+kind).checked?"complete":"partial";
+    }
+    return P.normalize(base,type);
+  }
+  function openEditor(type) {
+    request[type]++;state.editorType=type;state.editorPage=0;
+    state.draft=state[type]?P.normalize(state[type],type):P.empty(type,type==="project"?"Untitled project":"Receiver inventory");
+    $("editor-heading").textContent=type==="project"?"Build project passport":"Build receiver inventory";
+    $("editor-title").value=state.draft.title;$("editor-notes").value=state.draft.notes.join("\n");
+    const controls=$("coverage-controls");controls.replaceChildren();$("coverage-box").hidden=type!=="inventory";
+    if(type==="inventory")for(const kind of P.TYPES){
+      const label=el("label"), input=el("input");input.type="checkbox";input.id="coverage-"+kind;input.checked=state.draft.coverage[kind]==="complete";
+      label.append(input,document.createTextNode(kind));controls.append(label);
+    }
+    $("item-kind").value="application";$("item-name").value="";$("item-rule").value="any";$("item-version").value="";
+    updateItemForm();editorError("");renderEntryList();$("editor").showModal();
+  }
+  function addItem(e) {
+    e.preventDefault();try{
+      const type=state.editorType, kind=$("item-kind").value, raw={kind,name:$("item-name").value,version:$("item-version").value};
+      if(type==="project")raw.rule=$("item-rule").value;
+      const key=type==="project"?"requirements":"items";
+      // Validate a copy; do not alter the list if any item is invalid.
+      state.draft=P.normalize({...state.draft,[key]:[...rowsFor(type),raw]},type);
+      state.editorPage=Math.floor((rowsFor(type).length-1)/120);
+      $("item-name").value="";$("item-version").value="";editorError("");renderEntryList();$("item-name").focus();
+    }catch(e){editorError(e.message || String(e));}
+  }
+  async function addFolder(files) {
+    try{
+      if(!files.length)return;
+      if(files.length>P.MAX_ITEMS)throw new Error("Folder exceeds the 10,000-file limit; select a smaller folder.");
+      const type=state.editorType,key=type==="project"?"requirements":"items", entries=rowsFor(type).slice(), names=new Set(entries.filter(x=>x.kind==="asset").map(x=>x.name));
+      let added=0;
+      for(const file of files){
+        const parts=file.webkitRelativePath.split("/");
+        if(parts.length<2)throw new Error("Choose a directory, not individual files.");
+        const name=P.assetPath(parts.slice(1).join("/"));
+        if(names.has(name))continue;
+        names.add(name);const item={kind:"asset",name,version:""};if(type==="project")item.rule="any";entries.push(item);added++;
+      }
+      state.draft=P.normalize({...state.draft,[key]:entries},type);state.editorPage=Math.floor(Math.max(0,entries.length-1)/120);
+      renderEntryList();editorError(added+" relative file paths added. File contents were not read or hashed.");
+    }catch(e){editorError(e.message || String(e));}
+  }
+  function saveEditor(exportIt) {
+    try{
+      const data=readEditor(),type=state.editorType;setPassport(type,data);
+      if(exportIt) download(filename(data.title,type+".json"),JSON.stringify(data,null,2)+"\n","application/json;charset=utf-8");
+      $("editor").close();notify(exportIt?"Passport saved and exported.":"Passport saved in this workspace.");
+    }catch(e){editorError(e.message || String(e));}
+  }
+  for(const type of ["project","inventory"]){
+    configureImport(type);$(type+"-edit").addEventListener("click",()=>openEditor(type));$("nav-"+type).addEventListener("click",()=>openEditor(type));
+  }
+  $("inventory-merge").addEventListener("click",()=>{if(state.inventory&&window.confirm("Only merge inventories from the same receiver computer. Coverage will reset to partial. Continue?"))$("inventory-merge-input").click();});
+  $("inventory-merge-input").addEventListener("change",async()=>{await importFile("inventory",$("inventory-merge-input").files[0],true);$("inventory-merge-input").value="";});
+  $("nav-check").addEventListener("click",()=>$("workspace").focus());
+  $("demo-button").addEventListener("click",()=>{if((state.project||state.inventory)&&!window.confirm("Replace current workspace with synthetic example data?"))return;request.project++;request.inventory++;state.project=P.normalize(window.ProjectPassportDemo.project,"project");state.inventory=P.normalize(window.ProjectPassportDemo.inventory,"inventory");$("result-filter").value="all";$("result-search").value="";update();notify("Synthetic example loaded.");});
+  $("reset-button").addEventListener("click",()=>{if((state.project||state.inventory)&&!window.confirm("Clear both passports from this workspace? Export files first if needed."))return;request.project++;request.inventory++;state.project=state.inventory=null;$("result-filter").value="all";$("result-search").value="";update();notify("Workspace cleared.");});
+  $("result-filter").addEventListener("change",renderRows);$("result-search").addEventListener("input",renderRows);
+  $("export-text").addEventListener("click",()=>exportReport("txt"));$("export-json").addEventListener("click",()=>exportReport("json"));
+  $("editor-close").addEventListener("click",()=>$("editor").close());$("item-kind").addEventListener("change",updateItemForm);$("item-rule").addEventListener("change",updateItemForm);
+  $("add-form").addEventListener("submit",addItem);$("folder-button").addEventListener("click",()=>$("folder-input").click());$("folder-input").addEventListener("change",async()=>{await addFolder(Array.from($("folder-input").files));$("folder-input").value="";});
+  $("editor-save").addEventListener("click",()=>saveEditor(false));$("editor-export").addEventListener("click",()=>saveEditor(true));
+  // Block browser navigation on an accidental file drop outside the zones.
+  document.addEventListener("dragover",e=>e.preventDefault());document.addEventListener("drop",e=>e.preventDefault());
+  update();
+})();
+</script>
+</body>
+</html>

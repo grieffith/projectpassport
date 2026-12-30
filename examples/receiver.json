@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "type": "inventory",
+  "title": "Studio workstation / demo",
+  "coverage":{"application":"complete","font":"partial","plugin":"complete","asset":"complete"},
+  "notes":["Example inventory. 'Complete' is a user assertion, not an automatic proof."],
+  "items":[
+    {"kind":"application","name":"After Effects","version":"25.2"},
+    {"kind":"application","name":"Blender","version":"4.3.2"},
+    {"kind":"plugin","name":"Element 3D","version":"2.1"},
+    {"kind":"asset","name":"footage/shot01.mov","version":""},
+    {"kind":"asset","name":"textures/logo.png","version":""}
+  ]
+}
